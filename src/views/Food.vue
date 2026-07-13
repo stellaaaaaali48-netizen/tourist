@@ -1,6 +1,7 @@
 <script setup>
 import PageShell from '../components/PageShell.vue'
 import foods from '../data/foods.json'
+import { assetUrl } from '../utils/asset'
 
 const badgeClass = {
   primary: 'bg-primary',
@@ -37,7 +38,7 @@ const badgeClass = {
           class="glass-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group flex flex-col h-full"
         >
           <div class="h-48 overflow-hidden image-zoom relative flex-shrink-0">
-            <img class="w-full h-full object-cover transition-transform duration-500" :src="f.image" :alt="f.name" />
+            <img class="w-full h-full object-cover transition-transform duration-500" :src="assetUrl(f.image)" :alt="f.name" />
             <div
               v-if="f.badge"
               class="absolute top-3 left-3 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
@@ -76,7 +77,7 @@ const badgeClass = {
           class="glass-card p-6 rounded-xl flex items-center gap-6 group hover:shadow-md transition-shadow"
         >
           <div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 image-zoom">
-            <img class="w-full h-full object-cover transition-transform" :src="f.image" :alt="f.name" />
+            <img class="w-full h-full object-cover transition-transform" :src="assetUrl(f.image)" :alt="f.name" />
           </div>
           <div class="flex-1">
             <h5 class="font-title-md text-on-surface text-lg mb-1">{{ f.name }}</h5>

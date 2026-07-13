@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import spots from '../data/spots.json'
 import site from '../data/site.json'
 import mapLayout from '../data/mapLayout.json'
+import { assetUrl } from '../utils/asset'
 
 const CROWD_COLORS = site.crowdColors
 
@@ -118,7 +119,7 @@ const sceneStyle = computed(() => ({
       <div class="scenic-map__scene" :style="sceneStyle">
         <img
           class="scenic-map__bg"
-          :src="mapLayout.image"
+          :src="assetUrl(mapLayout.image)"
           alt="赛里木湖三维俯瞰图"
           draggable="false"
         />
@@ -193,7 +194,7 @@ const sceneStyle = computed(() => ({
       <button class="home-card__close" @click="hideCard">×</button>
       <template v-if="activeSpot">
         <div class="home-card__media">
-          <img :src="activeSpot.image" :alt="activeSpot.name" />
+          <img :src="assetUrl(activeSpot.image)" :alt="activeSpot.name" />
           <span class="home-card__tag">{{ activeSpot.tag }}</span>
         </div>
         <div class="home-card__body">

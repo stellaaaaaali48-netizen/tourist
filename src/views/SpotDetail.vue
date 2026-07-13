@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import L from 'leaflet'
 import spots from '../data/spots.json'
 import site from '../data/site.json'
+import { assetUrl } from '../utils/asset'
 
 const CROWD_COLORS = site.crowdColors
 const route = useRoute()
@@ -116,7 +117,7 @@ onBeforeUnmount(() => {
       <!-- 纵向侧栏导航 -->
       <aside class="spot-side">
         <div class="spot-side__hero">
-          <img :src="spot.image" :alt="spot.name" />
+          <img :src="assetUrl(spot.image)" :alt="spot.name" />
           <div class="spot-side__hero-mask">
             <span class="spot-side__tag">{{ spot.tag }}</span>
             <h2>{{ spot.name }}</h2>
