@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import spots from '../data/spots.json'
 import site from '../data/site.json'
 import mapLayout from '../data/mapLayout.json'
@@ -13,6 +13,10 @@ const trafficOpen = ref(false)
 const searchQuery = ref('')
 const gpsText = ref('点击景点查看详情')
 const parallax = ref({ x: 0, y: 0 })
+const mapReady = ref(false)
+const isCoarse = ref(false)
+
+const mapBgUrl = assetUrl(mapLayout.image)
 
 const activeSpot = computed(() => spots.find((s) => s.id === activeId.value) || null)
 
@@ -45,8 +49,8 @@ const hotspots = computed(() =>
       x: s.mapX,
       y: s.mapY,
       color: CROWD_COLORS[s.crowd],
-      size: s.crowd === 'high' ? 120 : 88,
-      opacity: s.crowd === 'high' ? 0.28 : 0.18,
+      size: s.crowd === 'high' ? 96 : 72,
+      opacity: s.crowd === 'high' ? 0.26 : 0.16,
     })),
 )
 
@@ -80,11 +84,12 @@ function locate() {
 }
 
 function onPointerMove(e) {
+  if (isCoarse.value) return
   const el = e.currentTarget
   const rect = el.getBoundingClientRect()
   const nx = (e.clientX - rect.left) / rect.width - 0.5
   const ny = (e.clientY - rect.top) / rect.height - 0.5
-  parallax.value = { x: nx * 12, y: ny * 8 }
+  parallax.value = { x: nx * 10, y: ny * 6 }
 }
 
 function onPointerLeave() {
@@ -92,12 +97,36 @@ function onPointerLeave() {
 }
 
 const sceneStyle = computed(() => ({
-  transform: `translate3d(${parallax.value.x}px, ${parallax.value.y}px, 0) scale(1.06)`,
+  backgroundImage: `url(${mapBgUrl})`,
+  transform: isCoarse.value
+    ? 'none'
+    : `translate3d(${parallax.value.x}px, ${parallax.value.y}px, 0) scale(1.04)`,
 }))
+
+function preloadMap() {
+  const img = new Image()
+  img.onload = () => { mapReady.value = true }
+  img.onerror = () => { mapReady.value = true }
+  img.src = mapBgUrl
+}
+
+onMounted(() => {
+  isCoarse.value = window.matchMedia('(pointer: coarse), (max-width: 768px)').matches
+  preloadMap()
+})
+
+onBeforeUnmount(() => {
+  parallax.value = { x: 0, y: 0 }
+})
 </script>
 
 <template>
-  <div class="home-page home-page--scenic" @pointerleave="onPointerLeave" @mousemove="onPointerMove">
+  <div
+    class="home-page home-page--scenic"
+    :class="{ 'home-page--map-ready': mapReady }"
+    @pointerleave="onPointerLeave"
+    @mousemove="onPointerMove"
+  >
     <header class="home-topbar">
       <div class="home-topbar__brand">{{ site.brand }}</div>
       <div class="home-topbar__gps">
@@ -105,26 +134,17 @@ const sceneStyle = computed(() => ({
         <span>{{ gpsText }}</span>
       </div>
       <div class="home-topbar__search">
-        <input v-model="searchQuery" type="text" placeholder="搜索景点…" />
+        <input v-model="searchQuery" type="search" placeholder="搜索景点…" enterkeyhint="search" />
         <span class="material-symbols-outlined">search</span>
       </div>
       <div class="home-topbar__actions">
-        <button title="拥堵概览" @click="toggleTraffic"><span class="material-symbols-outlined">traffic</span></button>
-        <button title="复位视角" @click="locate"><span class="material-symbols-outlined">my_location</span></button>
+        <button type="button" title="拥堵概览" @click="toggleTraffic"><span class="material-symbols-outlined">traffic</span></button>
+        <button type="button" title="复位视角" @click="locate"><span class="material-symbols-outlined">my_location</span></button>
       </div>
     </header>
 
-    <!-- 3D 赛里木湖导览底图 -->
     <div class="scenic-map">
       <div class="scenic-map__scene" :style="sceneStyle">
-        <img
-          class="scenic-map__bg"
-          :src="assetUrl(mapLayout.image)"
-          alt="赛里木湖三维俯瞰图"
-          draggable="false"
-        />
-
-        <!-- 客流热区光晕 -->
         <div
           v-for="h in hotspots"
           :key="`glow-${h.id}`"
@@ -139,7 +159,6 @@ const sceneStyle = computed(() => ({
           }"
         />
 
-        <!-- 景点标注 -->
         <button
           v-for="s in visibleSpots"
           :key="s.id"
@@ -150,10 +169,7 @@ const sceneStyle = computed(() => ({
           :title="s.name"
           @click.stop="selectSpot(s.id)"
         >
-          <span
-            class="scenic-pin__dot"
-            :style="{ '--pin-color': CROWD_COLORS[s.crowd] }"
-          />
+          <span class="scenic-pin__dot" :style="{ '--pin-color': CROWD_COLORS[s.crowd] }" />
           <span class="scenic-pin__label">{{ s.name }}</span>
         </button>
       </div>
@@ -168,11 +184,10 @@ const sceneStyle = computed(() => ({
       </div>
     </div>
 
-    <!-- 拥堵概览面板 -->
     <aside class="traffic-panel" :class="{ 'traffic-panel--open': trafficOpen }">
       <div class="traffic-panel__head">
         <h3>实时拥堵情况</h3>
-        <button @click="trafficOpen = false">×</button>
+        <button type="button" @click="trafficOpen = false">×</button>
       </div>
       <ul class="traffic-panel__list">
         <li
@@ -189,12 +204,16 @@ const sceneStyle = computed(() => ({
       </ul>
     </aside>
 
-    <!-- 景点卡片 -->
     <aside class="home-card" :class="{ 'home-card--visible': cardVisible }">
-      <button class="home-card__close" @click="hideCard">×</button>
+      <button type="button" class="home-card__close" @click="hideCard">×</button>
       <template v-if="activeSpot">
         <div class="home-card__media">
-          <img :src="assetUrl(activeSpot.image)" :alt="activeSpot.name" />
+          <img
+            :src="assetUrl(activeSpot.image)"
+            :alt="activeSpot.name"
+            loading="eager"
+            decoding="async"
+          />
           <span class="home-card__tag">{{ activeSpot.tag }}</span>
         </div>
         <div class="home-card__body">
@@ -212,7 +231,7 @@ const sceneStyle = computed(() => ({
             <span class="material-symbols-outlined" style="font-size:14px">traffic</span>
             {{ activeSpot.traffic.road }} · 排队约{{ activeSpot.waitMin }}分钟 · 停车{{ activeSpot.parking }}
           </div>
-          <div class="home-card__next" v-if="activeSpot.nav">
+          <div v-if="activeSpot.nav" class="home-card__next">
             <span>下一站 · {{ activeSpot.nav.nextSpot }}</span>
             <strong>{{ activeSpot.nav.nextTime }} · {{ activeSpot.nav.nextDist }}</strong>
           </div>

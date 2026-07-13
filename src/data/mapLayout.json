@@ -1,5 +1,5 @@
 {
-  "image": "/images/map/sayram-lake-3d.png",
+  "image": "/images/map/sayram-lake-3d.jpg",
   "note": "百分比坐标基于 3D 俯瞰图，按环湖真实方位近似投影（北上南下、东右西左）",
   "positions": {
     "east-gate": { "x": 72, "y": 38 },

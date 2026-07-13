@@ -4,7 +4,7 @@
     "lat": 44.6018, "lng": 81.418,
     "crowd": "high", "crowdLabel": "区域拥挤", "waitMin": 15, "parking": "92% 满",
     "desc": "赛里木湖主入口，含游客中心、票务、观光车换乘与行李寄存，逆时针环湖常规起点。",
-    "image": "/images/spots/east-gate.png",
+    "image": "/images/spots/east-gate.jpg",
     "detail": {
       "intro": "东门是赛里木湖景区最核心入口，2020年后完成智慧化升级，可在此领取导览图、租赁讲解器、购买区间车票。",
       "history": "历史上赛湖东岸为丝绸之路北道支线途经区域，现代东门于2018年改扩建成为综合服务中心。",
@@ -26,7 +26,7 @@
     "lat": 44.5995, "lng": 81.408,
     "crowd": "high", "crowdLabel": "区域拥挤", "waitMin": 20, "parking": "85% 满",
     "desc": "东门入园首站，湖岸呈新月形，清晨薄雾与倒影是经典拍摄题材。",
-    "image": "/images/spots/moon-bay.png",
+    "image": "/images/spots/moon-bay.jpg",
     "detail": {
       "intro": "月亮湾因湖湾弧度似弯月得名，是赛里木湖东岸最具代表性的湖湾景观，设有木栈道与观景平台。",
       "history": "清代称此地为「净海东湾」，近代因摄影传播成为赛湖第一网红打卡点。",
@@ -48,7 +48,7 @@
     "lat": 44.608, "lng": 81.392,
     "crowd": "low", "crowdLabel": "客流舒适", "waitMin": 0, "parking": "45% 满",
     "desc": "春末夏初野花遍地，牛羊散布，是赛湖观赏日落与草原花海的核心区域。",
-    "image": "/images/spots/flower-sea.png",
+    "image": "/images/spots/flower-sea.jpg",
     "detail": {
       "intro": "三台草原（三台海子）是赛里木湖北岸高山草甸，6–7月金莲花、紫花苜蓿盛开，可沿栈道深入草原腹地。",
       "history": "「三台」源于清代在此设立的三处驿站台站，哈萨克牧民世代在此放牧。",
@@ -72,7 +72,7 @@
     "lat": 44.602, "lng": 81.378,
     "crowd": "medium", "crowdLabel": "客流适中", "waitMin": 5, "parking": "60% 满",
     "desc": "相传成吉思汗西征点将处，270°环湖视野，经幡与湖景相映。",
-    "image": "/images/spots/point-general.png",
+    "image": "/images/spots/point-general.jpg",
     "detail": {
       "intro": "点将台为环湖中段制高点，登台可俯瞰赛里木湖主体湖面与远处雪山，设有观景木栈道。",
       "history": "相传1219年成吉思汗西征花剌子模时曾在此检阅蒙古铁骑，现存纪念性景观与经幡阵。",
@@ -94,7 +94,7 @@
     "lat": 44.598, "lng": 81.365,
     "crowd": "high", "crowdLabel": "区域拥挤", "waitMin": 15, "parking": "88% 满",
     "desc": "白色卵石浅滩，可近距离观湖、喂天鹅，夏季亲子亲水热门。",
-    "image": "/images/spots/qinshui.png",
+    "image": "/images/spots/qinshui.jpg",
     "detail": {
       "intro": "亲水滩是赛湖西岸最接近湖面的区域，水浅清澈，设有平缓临水步道，冬季可见疣鼻天鹅。",
       "history": "经生态整治保留自然卵石岸线，是赛湖「人湖和谐」示范段。",
@@ -116,7 +116,7 @@
     "lat": 44.588, "lng": 81.358,
     "crowd": "low", "crowdLabel": "客流舒适", "waitMin": 0, "parking": "38% 满",
     "desc": "四季不冻泉眼，气泡涌出如珍珠，银月堤可拍「站在湖心」。",
-    "image": "/images/spots/keliyongzhu.png",
+    "image": "/images/spots/keliyongzhu.jpg",
     "detail": {
       "intro": "克勒涌珠为湖底冷泉群，泉水汇入赛湖形成独特涌泡景观，哈萨克语意为「珍珠泉」。",
       "history": "此地为赛湖著名地质奇观，冬季亦不冻，吸引大量水鸟栖息。",
@@ -137,7 +137,7 @@
     "lat": 44.582, "lng": 81.362,
     "crowd": "low", "crowdLabel": "客流舒适", "waitMin": 0, "parking": "35% 满",
     "desc": "6–7月金莲花铺满草甸，区间车不到的小众核心，日落绝佳。",
-    "image": "/images/spots/west-grass.png",
+    "image": "/images/spots/west-grass.jpg",
     "detail": {
       "intro": "西海草原位于赛湖西南岸，需自驾或步行进入，是赛湖野花最密集的区域之一。",
       "history": "历史上为丝绸之路北道驿站牧场，现存哈萨克牧业文化。",
@@ -159,7 +159,7 @@
     "lat": 44.58, "lng": 81.375,
     "crowd": "low", "crowdLabel": "客流舒适", "waitMin": 0, "parking": "42% 满",
     "desc": "冬季天鹅越冬核心区域，工作人员晨间投喂，可近距离观鸟。",
-    "image": "/images/spots/swan.png",
+    "image": "/images/spots/swan.jpg",
     "detail": {
       "intro": "天鹅乐水是赛里木湖最重要的水鸟栖息地，11月至次年3月可见成群疣鼻天鹅与大天鹅。",
       "history": "赛湖为新疆最大天鹅越冬地之一，1990年代起建立保护监测机制。",
@@ -180,7 +180,7 @@
     "lat": 44.576, "lng": 81.395,
     "crowd": "medium", "crowdLabel": "客流适中", "waitMin": 8, "parking": "70% 满",
     "desc": "短栈道登顶，赛湖与果子沟大桥同框的经典机位，环湖收官必到。",
-    "image": "/images/spots/kesongtou.png",
+    "image": "/images/spots/kesongtou.jpg",
     "detail": {
       "intro": "松树头因岸畔雪岭云杉得名，登顶观景台可360°俯瞰赛湖，是摄影圈公认的「赛湖第一机位」。",
       "history": "「松树头」名称沿用当地牧民传统叫法，2015年修建木栈道后对外开放。",
@@ -201,7 +201,7 @@
     "lat": 44.579, "lng": 81.368,
     "crowd": "medium", "crowdLabel": "客流适中", "waitMin": 5, "parking": "55% 满",
     "desc": "白色灯塔与蓝色湖水对比强烈，婚纱摄影与网红打卡热门。",
-    "image": "/images/spots/lighthouse.png",
+    "image": "/images/spots/lighthouse.jpg",
     "detail": {
       "intro": "赛里木湖灯塔为景区标志性建筑，2019年建成，灵感来自地中海风情。",
       "history": "灯塔不参与实际航运，纯景观用途，迅速成为社交媒体热门标签。",
@@ -222,7 +222,7 @@
     "lat": 44.592, "lng": 81.405,
     "crowd": "medium", "crowdLabel": "客流适中", "waitMin": 3, "parking": "68% 满",
     "desc": "连接果子沟方向，大型停车场，可分流东门压力。",
-    "image": "/images/spots/north-gate.png",
+    "image": "/images/spots/north-gate.jpg",
     "detail": {
       "intro": "北门2017年开通，靠近果子沟大桥，适合从霍城/果子沟方向进入的游客。",
       "history": "北门开通后有效分流东门客流，配套星空营地与薰衣草庄园联动。",
@@ -242,7 +242,7 @@
     "lat": 44.585, "lng": 81.43,
     "crowd": "high", "crowdLabel": "区域拥挤", "waitMin": 10, "parking": "80% 满",
     "desc": "果子沟斜拉桥，与赛湖、雪山构成经典大片构图。",
-    "image": "/images/spots/bridge.png",
+    "image": "/images/spots/bridge.jpg",
     "detail": {
       "intro": "赛里木湖大桥（果子沟大桥）全长700米，2011年通车，是连霍高速标志性工程。",
       "history": "大桥建设克服了高寒、强风等难题，被誉为「新疆第一桥」。",
@@ -263,7 +263,7 @@
     "lat": 44.588, "lng": 81.435,
     "crowd": "medium", "crowdLabel": "客流适中", "waitMin": 5, "parking": "65% 满",
     "desc": "俯瞰果子沟峡谷全貌，春季野果花、秋季层林尽染。",
-    "image": "/images/spots/guozigou.png",
+    "image": "/images/spots/guozigou.jpg",
     "detail": {
       "intro": "果子沟古称「阿力麻里」，是古丝绸之路北道咽喉，峡谷纵深数十公里。",
       "history": "清代林则徐曾途经此地，留下「果子沟」名称沿用至今。",
@@ -283,7 +283,7 @@
     "lat": 44.598, "lng": 81.388,
     "crowd": "medium", "crowdLabel": "客流适中", "waitMin": 5, "parking": "58% 满",
     "desc": "玻璃观景平台伸入湖心，体验「漫步湖上」的独特视角。",
-    "image": "/images/spots/platform.png",
+    "image": "/images/spots/platform.jpg",
     "detail": {
       "intro": "湖心观景平台2020年建成，采用环保悬浮结构，最大限度减少对湖体影响。",
       "history": "平台设计获景区环保示范工程称号。",
@@ -303,7 +303,7 @@
     "lat": 44.604, "lng": 81.382,
     "crowd": "medium", "crowdLabel": "客流适中", "waitMin": 0, "parking": "50% 满",
     "desc": "环湖网红S弯，公路、湖水、雪山三线合一，航拍圣地。",
-    "image": "/images/spots/s-road.png",
+    "image": "/images/spots/s-road.jpg",
     "detail": {
       "intro": "S弯公路段为环湖公路最具视觉冲击力弯道，社交媒体传播后成为必拍机位。",
       "history": "该弯道为环湖公路自然地形形成，非刻意设计。",
@@ -321,7 +321,7 @@
     "lat": 44.596, "lng": 81.385,
     "crowd": "low", "crowdLabel": "客流舒适", "waitMin": 0, "parking": "40% 满",
     "desc": "哈萨克民俗体验，奶茶、手抓肉、冬不拉表演。",
-    "image": "/images/spots/herder.png",
+    "image": "/images/spots/herder.jpg",
     "detail": {
       "intro": "毡房村由当地牧民合作经营，展示游牧文化、非遗技艺与传统饮食。",
       "history": "哈萨克族是赛湖区域世居民族，毡房为传统游牧居住形式。",

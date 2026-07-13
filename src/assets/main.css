@@ -80,19 +80,22 @@ body {
 
 .scenic-map__scene {
   position: absolute;
-  inset: -3%;
-  transition: transform 0.35s ease-out;
+  inset: 0;
+  background-color: #0b1c2e;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: transform 0.35s ease-out, opacity 0.4s ease;
   will-change: transform;
+  opacity: 0.35;
+}
+
+.home-page--map-ready .scenic-map__scene {
+  opacity: 1;
 }
 
 .scenic-map__bg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  user-select: none;
-  pointer-events: none;
-  filter: saturate(1.08) contrast(1.04);
+  display: none;
 }
 
 .scenic-glow {
@@ -381,8 +384,18 @@ body {
   font-size: 14px; cursor: pointer;
 }
 
-.home-card__media { position: relative; height: 80px; overflow: hidden; }
-.home-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.home-card__media {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d7e8f7, #eef5fb);
+}
+.home-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
 .home-card__tag {
   position: absolute; top: 6px; left: 6px;
@@ -437,8 +450,99 @@ body {
 .home-card__action .material-symbols-outlined { font-size: 16px; }
 
 @media (max-width: 768px) {
-  .home-card { left: 10px; right: 10px; width: auto; bottom: 10px; }
+  .home-page {
+    height: 100dvh;
+    min-height: 100vh;
+  }
+
+  .home-topbar {
+    flex-wrap: wrap;
+    padding: 8px 10px calc(8px + env(safe-area-inset-top, 0px));
+    gap: 8px;
+    row-gap: 6px;
+  }
+
+  .home-topbar__brand {
+    font-size: 13px;
+    max-width: 46vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .home-topbar__gps {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    font-size: 11px;
+  }
+
   .home-topbar__search { display: none; }
+
+  .home-topbar__actions {
+    margin-left: auto;
+  }
+
+  .scenic-map__compass {
+    top: auto;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .scenic-map__scale {
+    display: none;
+  }
+
+  .scenic-pin__label {
+    font-size: 10px;
+    padding: 2px 6px;
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .scenic-pin__dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .scenic-glow {
+    filter: blur(14px);
+  }
+
+  .home-card {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    max-height: min(68vh, 520px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .home-card__media { height: 120px; }
+
+  .home-card__title { font-size: 16px; }
+
+  .home-card__actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .home-card__action {
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .traffic-panel {
+    top: 96px;
+    width: min(280px, calc(100vw - 16px));
+    max-height: calc(100dvh - 120px);
+  }
 }
 
 /* ===== 景点详情页（纵向侧栏） ===== */
