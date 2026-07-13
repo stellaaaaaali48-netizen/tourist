@@ -3,7 +3,9 @@
   "shortBrand": "赛里木智慧导览",
   "map": {
     "center": [44.595, 81.388],
-    "zoom": 11
+    "zoom": 11,
+    "mode": "scenic3d",
+    "image": "/images/map/sayram-lake-3d.png"
   },
   "crowdColors": { "high": "#ef4444", "medium": "#eab308", "low": "#22c55e" },
   "statusBar": [

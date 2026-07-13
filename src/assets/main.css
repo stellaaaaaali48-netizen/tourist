@@ -58,18 +58,175 @@ body {
   background: rgba(0, 66, 117, 0.05);
 }
 
-/* ===== 导览地图首页（Leaflet 卫星实景） ===== */
+/* ===== 导览地图首页（3D 俯瞰图） ===== */
 .home-page {
   height: 100vh;
   overflow: hidden;
   position: relative;
   font-family: 'Inter', system-ui, sans-serif;
+  background: #0b1c2e;
 }
 
-.home-leaflet-map {
+.home-page--scenic { cursor: grab; }
+.home-page--scenic:active { cursor: grabbing; }
+
+.scenic-map {
   position: absolute;
   inset: 0;
   z-index: 1;
+  overflow: hidden;
+  background: #0b1c2e;
+}
+
+.scenic-map__scene {
+  position: absolute;
+  inset: -3%;
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+}
+
+.scenic-map__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  filter: saturate(1.08) contrast(1.04);
+}
+
+.scenic-glow {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  filter: blur(18px);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: scenicPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes scenicPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.22; }
+  50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.34; }
+}
+
+.scenic-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s ease;
+}
+
+.scenic-pin:hover,
+.scenic-pin--active {
+  transform: translate(-50%, -100%) scale(1.12);
+  z-index: 8;
+}
+
+.scenic-pin__dot {
+  width: 16px;
+  height: 16px;
+  background: var(--pin-color, #004275);
+  border: 2.5px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.scenic-pin--active .scenic-pin__dot {
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.scenic-pin__label {
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.94);
+  color: #004275;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.scenic-pin--active .scenic-pin__label {
+  background: #004275;
+  color: #fff;
+}
+
+.scenic-map__compass {
+  position: absolute;
+  right: 18px;
+  top: 72px;
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #004275;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.scenic-map__compass .material-symbols-outlined { font-size: 20px; line-height: 1; }
+.scenic-map__compass small { font-size: 10px; font-weight: 700; margin-top: -2px; }
+
+.scenic-map__scale {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.scenic-map__scale span {
+  width: 72px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.scenic-map__scale small { font-size: 11px; font-weight: 600; }
+
+.home-card__next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #414750;
+  background: rgba(0, 66, 117, 0.05);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.home-card__next strong { color: #004275; font-size: 12px; }
+
+.home-card__action--primary {
+  background: #004275 !important;
+  color: #fff !important;
+  border-color: #004275 !important;
 }
 
 .home-topbar {
