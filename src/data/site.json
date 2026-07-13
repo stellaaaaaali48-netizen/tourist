@@ -1,0 +1,20 @@
+{
+  "brand": "赛里木湖 · 智慧导览",
+  "shortBrand": "赛里木智慧导览",
+  "map": {
+    "center": [44.595, 81.388],
+    "zoom": 11
+  },
+  "crowdColors": { "high": "#ef4444", "medium": "#eab308", "low": "#22c55e" },
+  "statusBar": [
+    { "icon": "thermostat", "label": "天气", "value": "22°C" },
+    { "icon": "water_drop", "label": "水温", "value": "14°C" },
+    { "icon": "group", "label": "游玩密度", "value": "低" }
+  ],
+  "nav": [
+    { "to": "/", "icon": "map", "label": "导览地图" },
+    { "to": "/background", "icon": "info", "label": "背景介绍" },
+    { "to": "/photo", "icon": "photo_camera", "label": "拍照打卡" },
+    { "to": "/food", "icon": "restaurant", "label": "美食推荐" }
+  ]
+}

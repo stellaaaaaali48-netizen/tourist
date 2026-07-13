@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拍照打卡 · 赛里木湖智慧导览</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-body-md text-on-surface">
+
+<aside class="h-full w-64 fixed left-0 top-0 bg-surface/70 backdrop-blur-xl border-r border-white/40 flex flex-col py-8 z-50">
+  <div class="px-6 mb-10"><h1 class="font-headline-lg text-headline-lg font-bold text-primary">赛里木湖</h1></div>
+  <nav class="flex-1 space-y-2">
+    <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-primary/10 transition-colors duration-150" href="index.html">
+      <span class="material-symbols-outlined mr-3">map</span><span class="font-body-md">导览地图</span>
+    </a>
+    <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-primary/10 transition-colors duration-150" href="background.html">
+      <span class="material-symbols-outlined mr-3">info</span><span class="font-body-md">背景介绍</span>
+    </a>
+    <a class="flex items-center px-6 py-3 nav-active transition-colors duration-150" href="photo.html">
+      <span class="material-symbols-outlined mr-3">photo_camera</span><span class="font-body-md">拍照打卡</span>
+    </a>
+    <a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-primary/10 transition-colors duration-150" href="food.html">
+      <span class="material-symbols-outlined mr-3">restaurant</span><span class="font-body-md">美食推荐</span>
+    </a>
+  </nav>
+</aside>
+
+<main class="ml-64 min-h-screen">
+  <header class="sticky top-0 w-full h-16 flex justify-between items-center px-10 glass-nav border-b border-white/40 z-40">
+    <div class="flex items-center gap-8">
+      <span class="font-title-md text-title-md font-black text-primary">赛里木智慧导览</span>
+      <div class="flex gap-6">
+        <span class="font-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">thermostat</span> 天气: 22°C</span>
+        <span class="font-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">water_drop</span> 水温: 14°C</span>
+        <span class="font-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">group</span> 游玩密度: 低</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="relative">
+        <input class="bg-white/40 border-none rounded-full px-4 py-1.5 text-sm focus:ring-2 focus:ring-primary/20 w-48" placeholder="搜索机位..." type="text">
+        <span class="material-symbols-outlined absolute right-3 top-1.5 text-primary text-[20px]">search</span>
+      </div>
+      <button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">notifications</span></button>
+      <button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">settings</span></button>
+    </div>
+  </header>
+
+  <section class="p-10 max-w-[1600px] mx-auto">
+    <div class="mb-12">
+      <h2 class="font-headline-xl text-headline-xl text-primary mb-2">精选机位 - 拍照打卡</h2>
+      <div class="h-1 w-24 bg-gradient-to-r from-primary to-secondary-container rounded-full"></div>
+    </div>
+
+    <div class="flex items-center justify-between mb-8">
+      <h3 class="font-headline-lg text-headline-lg flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary">photo_library</span> 热门打卡点
+      </h3>
+      <select class="bg-white/50 border-none rounded-lg text-sm text-on-surface-variant py-2 pl-4 pr-10">
+        <option>按热度排序</option>
+        <option>按拥挤度排序</option>
+        <option>按距离排序</option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <!-- Spot 1 -->
+      <div class="glass-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+        <div class="h-56 overflow-hidden image-zoom relative">
+          <img class="w-full h-full object-cover transition-transform duration-500" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="松树头">
+          <div class="absolute top-3 left-3 bg-primary text-white px-3 py-1 rounded-full text-[10px] font-bold">TOP 1</div>
+          <div class="absolute bottom-3 right-3 bg-black/50 text-white px-2 py-1 rounded text-[10px] flex items-center gap-1">
+            <span class="material-symbols-outlined text-[12px]">favorite</span> 12.8k
+          </div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <h4 class="font-title-md text-lg mb-1">松树头俯瞰</h4>
+          <p class="text-on-surface-variant text-sm mb-3">赛湖最经典俯瞰机位，湖水呈蓝宝石色渐变，下午侧光最佳。</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full">广角</span>
+            <span class="text-[10px] px-2 py-0.5 bg-yellow-500/10 text-yellow-700 rounded-full">适中客流</span>
+            <span class="text-[10px] px-2 py-0.5 bg-white/50 text-outline rounded-full">16:00–18:00</span>
+          </div>
+          <div class="mt-auto flex justify-between items-center pt-3 border-t border-white/20">
+            <span class="text-sm text-on-surface-variant flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">location_on</span> 3.2 km</span>
+            <button class="text-primary text-sm font-label-sm hover:underline">导航前往 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spot 2 -->
+      <div class="glass-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+        <div class="h-56 overflow-hidden image-zoom relative">
+          <img class="w-full h-full object-cover transition-transform duration-500" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="S弯公路">
+          <div class="absolute top-3 left-3 bg-secondary text-white px-3 py-1 rounded-full text-[10px] font-bold">TOP 2 · 航拍</div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <h4 class="font-title-md text-lg mb-1">S弯公路</h4>
+          <p class="text-on-surface-variant text-sm mb-3">环湖公路经典 S 形弯道，公路、湖水、雪山三线合一，航拍圣地。</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full">无人机</span>
+            <span class="text-[10px] px-2 py-0.5 bg-yellow-500/10 text-yellow-700 rounded-full">适中客流</span>
+          </div>
+          <div class="mt-auto flex justify-between items-center pt-3 border-t border-white/20">
+            <span class="text-sm text-on-surface-variant flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">location_on</span> 5.1 km</span>
+            <button class="text-primary text-sm font-label-sm hover:underline">导航前往 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spot 3 -->
+      <div class="glass-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+        <div class="h-56 overflow-hidden image-zoom relative">
+          <img class="w-full h-full object-cover transition-transform duration-500" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80" alt="灯塔">
+          <div class="absolute top-3 left-3 bg-tertiary text-white px-3 py-1 rounded-full text-[10px] font-bold">日落机位</div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <h4 class="font-title-md text-lg mb-1">灯塔 + 湖</h4>
+          <p class="text-on-surface-variant text-sm mb-3">白色灯塔与蓝色湖水形成强烈对比，低角度仰拍人物剪影适合日落。</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full">人像</span>
+            <span class="text-[10px] px-2 py-0.5 bg-green-500/10 text-green-700 rounded-full">舒适客流</span>
+          </div>
+          <div class="mt-auto flex justify-between items-center pt-3 border-t border-white/20">
+            <span class="text-sm text-on-surface-variant flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">location_on</span> 7.8 km</span>
+            <button class="text-primary text-sm font-label-sm hover:underline">导航前往 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spot 4 -->
+      <div class="glass-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+        <div class="h-56 overflow-hidden image-zoom relative">
+          <img class="w-full h-full object-cover transition-transform duration-500" src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600&q=80" alt="克勒涌珠">
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <h4 class="font-title-md text-lg mb-1">克勒涌珠特写</h4>
+          <p class="text-on-surface-variant text-sm mb-3">湖底泉眼涌出细密气泡，偏振镜消除反光后拍气泡更清晰。</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full">微距</span>
+            <span class="text-[10px] px-2 py-0.5 bg-green-500/10 text-green-700 rounded-full">舒适客流</span>
+          </div>
+          <div class="mt-auto flex justify-between items-center pt-3 border-t border-white/20">
+            <span class="text-sm text-on-surface-variant flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">location_on</span> 4.5 km</span>
+            <button class="text-primary text-sm font-label-sm hover:underline">导航前往 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spot 5 -->
+      <div class="glass-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+        <div class="h-56 overflow-hidden image-zoom relative">
+          <img class="w-full h-full object-cover transition-transform duration-500" src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&q=80" alt="果子沟大桥">
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <h4 class="font-title-md text-lg mb-1">果子沟大桥全景</h4>
+          <p class="text-on-surface-variant text-sm mb-3">观景台东侧机位，晨雾季节可拍出大桥浮于云海的震撼画面。</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full">全景</span>
+            <span class="text-[10px] px-2 py-0.5 bg-yellow-500/10 text-yellow-700 rounded-full">适中客流</span>
+          </div>
+          <div class="mt-auto flex justify-between items-center pt-3 border-t border-white/20">
+            <span class="text-sm text-on-surface-variant flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">location_on</span> 12.3 km</span>
+            <button class="text-primary text-sm font-label-sm hover:underline">导航前往 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spot 6 -->
+      <div class="glass-card rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+        <div class="h-56 overflow-hidden image-zoom relative">
+          <img class="w-full h-full object-cover transition-transform duration-500" src="https://images.unsplash.com/photo-1418983907227-86e2219a46ed?w=600&q=80" alt="蓝冰">
+          <div class="absolute top-3 left-3 bg-primary-container text-white px-3 py-1 rounded-full text-[10px] font-bold">冬季限定</div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <h4 class="font-title-md text-lg mb-1">蓝冰气泡</h4>
+          <p class="text-on-surface-variant text-sm mb-3">冬季湖面冻结形成通透蓝冰，穿鲜艳服装可形成强烈色彩对比。</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full">创意</span>
+            <span class="text-[10px] px-2 py-0.5 bg-green-500/10 text-green-700 rounded-full">舒适客流</span>
+          </div>
+          <div class="mt-auto flex justify-between items-center pt-3 border-t border-white/20">
+            <span class="text-sm text-on-surface-variant flex items-center"><span class="material-symbols-outlined text-[14px] mr-1">location_on</span> 6.0 km</span>
+            <button class="text-primary text-sm font-label-sm hover:underline">导航前往 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="common.js"></script>
+</body>
+</html>

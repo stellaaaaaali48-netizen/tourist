@@ -1,0 +1,81 @@
+[
+  {
+    "name": "松树头俯瞰",
+    "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80",
+    "badge": "TOP 1",
+    "badgeColor": "primary",
+    "likes": "12.8k",
+    "desc": "赛湖最经典俯瞰机位，湖水呈蓝宝石色渐变，下午侧光最佳。",
+    "tags": [
+      { "text": "广角", "color": "primary" },
+      { "text": "适中客流", "color": "yellow" },
+      { "text": "16:00–18:00", "color": "outline" }
+    ],
+    "distance": "3.2 km"
+  },
+  {
+    "name": "S弯公路",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
+    "badge": "TOP 2 · 航拍",
+    "badgeColor": "secondary",
+    "likes": null,
+    "desc": "环湖公路经典 S 形弯道，公路、湖水、雪山三线合一，航拍圣地。",
+    "tags": [
+      { "text": "无人机", "color": "primary" },
+      { "text": "适中客流", "color": "yellow" }
+    ],
+    "distance": "5.1 km"
+  },
+  {
+    "name": "灯塔 + 湖",
+    "image": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80",
+    "badge": "日落机位",
+    "badgeColor": "tertiary",
+    "likes": null,
+    "desc": "白色灯塔与蓝色湖水形成强烈对比，低角度仰拍人物剪影适合日落。",
+    "tags": [
+      { "text": "人像", "color": "primary" },
+      { "text": "舒适客流", "color": "green" }
+    ],
+    "distance": "7.8 km"
+  },
+  {
+    "name": "克勒涌珠特写",
+    "image": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600&q=80",
+    "badge": null,
+    "badgeColor": "primary",
+    "likes": null,
+    "desc": "湖底泉眼涌出细密气泡，偏振镜消除反光后拍气泡更清晰。",
+    "tags": [
+      { "text": "微距", "color": "primary" },
+      { "text": "舒适客流", "color": "green" }
+    ],
+    "distance": "4.5 km"
+  },
+  {
+    "name": "果子沟大桥全景",
+    "image": "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&q=80",
+    "badge": null,
+    "badgeColor": "primary",
+    "likes": null,
+    "desc": "观景台东侧机位，晨雾季节可拍出大桥浮于云海的震撼画面。",
+    "tags": [
+      { "text": "全景", "color": "primary" },
+      { "text": "适中客流", "color": "yellow" }
+    ],
+    "distance": "12.3 km"
+  },
+  {
+    "name": "蓝冰气泡",
+    "image": "https://images.unsplash.com/photo-1418983907227-86e2219a46ed?w=600&q=80",
+    "badge": "冬季限定",
+    "badgeColor": "primary-container",
+    "likes": null,
+    "desc": "冬季湖面冻结形成通透蓝冰，穿鲜艳服装可形成强烈色彩对比。",
+    "tags": [
+      { "text": "创意", "color": "primary" },
+      { "text": "舒适客流", "color": "green" }
+    ],
+    "distance": "6.0 km"
+  }
+]

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>景点详情 · 赛里木湖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="spot.css">
+</head>
+<body>
+  <header class="spot-header">
+    <a href="index.html" class="spot-header__back"><span class="material-symbols-outlined">arrow_back</span> 返回地图</a>
+    <h1 id="spotName">景点详情</h1>
+  </header>
+
+  <div class="spot-hero">
+    <img id="spotHero" src="" alt="">
+    <div class="spot-hero__overlay">
+      <span class="spot-hero__tag" id="spotTag"></span>
+      <h2 id="spotTitle"></h2>
+      <p id="spotSubtitle"></p>
+    </div>
+  </div>
+
+  <nav class="spot-tabs" id="spotTabs">
+    <button class="spot-tabs__btn spot-tabs__btn--active" data-tab="detail">景点详情</button>
+    <button class="spot-tabs__btn" data-tab="photo">打卡机位</button>
+    <button class="spot-tabs__btn" data-tab="food">美食推荐</button>
+    <button class="spot-tabs__btn" data-tab="traffic">拥堵情况</button>
+    <button class="spot-tabs__btn" data-tab="nav">导航系统</button>
+  </nav>
+
+  <main class="spot-main">
+    <section class="spot-panel spot-panel--active" id="panel-detail"></section>
+    <section class="spot-panel" id="panel-photo"></section>
+    <section class="spot-panel" id="panel-food"></section>
+    <section class="spot-panel" id="panel-traffic"></section>
+    <section class="spot-panel" id="panel-nav">
+      <div id="navMap" class="nav-map"></div>
+      <div id="navInfo" class="nav-info"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="spots-data.js"></script>
+  <script src="spot.js"></script>
+</body>
+</html>
